@@ -1,0 +1,24 @@
+import discord
+from discord.ext import commands
+import requests
+import random, os
+intents = discord.Intents.default()
+intents.message_content = True
+bot = commands.Bot(command_prefix='$', intents=intents)
+@bot.event
+async def on_ready():
+    print(f'Hai fatto l\'accesso come {bot.user}')
+@bot.command()
+async def ciao(ctx):
+    await ctx.send(f'Ciao! Sono un bot e ti posso aiutare se sei una persona che beve il tè prima di dormire basta che scrivi "$cosa_facci_se_bevoil_tè"')
+@bot.command('cosa_facci_se_bevoil_tè')
+async def cosa_facci_se_bevoil_tè(ctx):
+    await ctx.send(f'se lo vuoi sapere scrivi "$voglio_sapere"')
+@bot.command('voglio_sapere')
+async def voglio_sapere(ctx):
+    await ctx.send(f'Se bevi il tè prima di dormire devi stare attento a dove butti il sacchetto che hai appena usato, migliaia di pacchetti vengono buttati tutti i giorni nel posto sbagliato per esempio nell"occeano, nei parchi oppure vengono buttati nelle fogne causando non pochi problemi al patrimonio publico, cosa che non piace a nessun buon cittadino. Se vuoi sapere come evitare questi problemi crivi $problemi')
+@bot.command('problemi')
+async def problemi(ctx):
+       await ctx.send(f' per evitare queste cose puoi tranquillamente buttare il sacchetto nell"umido evitamdo problemi futuri a te e ai tante personme che ti stanno vicino, non sei obligato a seguire nessuno di questi consigli sono solo dei suggerimenti.')
+
+bot.run('Metti qui il tuo codice')
